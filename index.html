@@ -46,7 +46,7 @@ main{max-width:800px;margin:auto;padding:18px 16px 60px}
 .rl{background:var(--card);border-radius:16px;padding:6px 18px;font-size:1.12rem;line-height:1.85}.rl p{padding:9px 0;border-bottom:3px dotted var(--edge)}.rl p:last-child{border:0}
 .wn{background:var(--nob);border-radius:16px;padding:14px 18px;margin-top:22px}
 .q{font-weight:800;font-size:1.36rem;line-height:1.7;margin:14px 0 18px}
-.say{display:inline-flex;align-items:center;gap:8px;min-height:50px;border:0;border-radius:12px;background:var(--card);padding:2px 16px;font-size:.95rem;font-weight:800}.say{color:inherit;text-decoration:none}.say svg{width:26px;height:26px}
+.say{display:inline-flex;align-items:center;gap:8px;min-height:50px;border:0;border-radius:12px;background:var(--card);padding:2px 16px;font-size:.95rem;font-weight:800}.vo{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:800}.vo select{flex:1;min-width:0;min-height:50px;border:0;border-radius:12px;background:var(--card);color:inherit;font:inherit;padding:2px 14px}.say svg{width:26px;height:26px}
 .stp{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:1.12rem;line-height:1.7}.stp>i{flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-style:normal;font-weight:800}.stp>span{flex:1}
 .o{display:flex;gap:12px;align-items:center;width:100%;text-align:start;min-height:70px;padding:10px 14px 15px;margin-bottom:13px;background:var(--card);border:0;border-radius:14px;box-shadow:inset 0 -8px 0 var(--edge);font-weight:800;font-size:1.22rem;line-height:1.5}
 .o>i{flex:none;font-style:normal;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;background:#3b3391;color:#fff}
@@ -91,13 +91,17 @@ const W3=window.World,dress=()=>W3?.dress({shirt:SH[P.sh][1],pants:0x33406b,pack
 let AC;const beep=(...n)=>{if(P.mute)return;try{AC??=new(window.AudioContext||window.webkitAudioContext)();AC.resume?.();n.forEach(([f,t,d=.12,y='triangle'])=>{const o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+t;o.type=y;o.frequency.value=f;v.gain.setValueAtTime(.14,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(AC.destination);o.start(s);o.stop(s+d)})}catch(e){}};
 const TTS='speechSynthesis'in window;
 const hush=()=>{try{TTS&&speechSynthesis.cancel()}catch(e){}};
-const talk=(t,x)=>{t.href='https://translate.google.com/?sl=ar&tl=en&op=translate&text='+encodeURIComponent(x.replace(/؟(?=\s*[=،×+−])|؟\s*؟/g,' كم ').replace(/…/g,' فراغ ').replace(/×/g,' ضرب ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/=/g,' يساوي ').replace(/\s+/g,' ').trim())};
+const VO=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}catch(e){return[]}};
+const vr=v=>(/premium|enhanced|natural|neural|online|محس/i.test(v.name+v.voiceURI)?4:0)+(/google/i.test(v.name)?2:0)+(/SA|001/.test(v.lang)?1:0);
+const voice=()=>{const a=VO();return a.find(v=>v.voiceURI==P.vo)||a.sort((x,y)=>vr(y)-vr(x))[0]};
+const talk=t=>{hush();try{const v=voice(),x=t.replace(/؟(?=\s*[=،×+−])|؟\s*؟/g,' كم ').replace(/…/g,' فراغ ').replace(/×/g,' ضرب ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/=/g,' يساوي ');(x.match(/[^.!؟:\n]+[.!؟:]*/g)||[x]).forEach(p=>{if(!/[\p{L}\p{N}]/u.test(p))return;const u=new SpeechSynthesisUtterance(p.trim());u.lang=v?.lang||'ar-SA';if(v)u.voice=v;u.rate=.88;speechSynthesis.speak(u)})}catch(e){}};
+const vpick=()=>{const a=TTS?VO():[],c=voice();return a.length>1?`<label class="vo">صوت القراءة<select id="vo">${a.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}" ${v==c||v.voiceURI==c.voiceURI?'selected':''}>${v.name.replace(/</g,'')}</option>`).join('')}</select></label>`:''};
 const star=on=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 7.6 4.2 11.5 4.6 8.6 7.2 9.4 11 6 9.1 2.6 11 3.4 7.2.5 4.6 4.4 4.2z" fill="${on?'#ffc21a':'#8f95b8'}" stroke="#17123d" stroke-width=".9" stroke-linejoin="round"/></svg>`;
 const stars=n=>`<span class="st" role="img" aria-label="${ar(n)} من ٣ نجوم">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
 const steps=a=>a.map((s,i)=>`<div class="stp"><i>${ar(i+1)}</i><span>${s}</span></div>`).join('');
 const hd=t=>`<div class="bar"><div><button data-go>العوالم</button><strong>${t}</strong><button data-size aria-label="تكبير الخط">تكبير</button><button data-mute>${P.mute?'صامت':'صوت'}</button></div></div>`;
-const sayB=`<a class="say" href="https://translate.google.com/?sl=ar&tl=en&op=translate" target="_blank" rel="noopener" data-say><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>اقرأ لي</a>`;
-const psg=(k,o)=>`<details class="ps" ${o?'open':''}><summary>${o==1?'النص':'ارجع للنص'}</summary><a class="say" href="https://translate.google.com/?sl=ar&tl=en&op=translate" target="_blank" rel="noopener" data-sayp style="background:var(--soft)">اسمع النص</a><p id="psg">${PSG[k]}</p></details>`;
+const sayB=TTS?`<button class="say" data-say><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>اقرأ لي</button>`:'';
+const psg=(k,o)=>`<details class="ps" ${o?'open':''}><summary>${o==1?'النص':'ارجع للنص'}</summary>${TTS?`<button class="say" data-sayp style="background:var(--soft)">اسمع النص</button>`:''}<p id="psg">${PSG[k]}</p></details>`;
 const sc=p=>p>=1?3:p>=.75?2:p>=.5?1:0;
 P.sub??=0;P.sa??={};
 const SUBS=[{n:'الرياضيات',L,W,WB,s:'s',ex:'ex',h:'level',u:'الفصل',opt:[[5,'الكتاب كامل'],[3,'الفصول ١ إلى ٣']],d:'٢٠ اختيارًا من متعدد، و١٠ صح وخطأ، و٥ مسائل تكتب جوابها',b:'كتاب الرياضيات'},{n:'لغتي',L:A,W:AW,WB:AWB,s:'sa',ex:'exa',h:'arabic',u:'الوحدة',opt:[[4,'الكتاب كامل'],[2,'الوحدتان ١ و٢']],d:'نص جديد عليه ٥ أسئلة، و٢٠ اختيارًا من متعدد، و١٠ صح وخطأ',b:'كتاب لغتي'}];
@@ -106,7 +110,7 @@ let S={v:'home'};
 function home(){const all=[...Object.values(P.s),...Object.values(P.sa)],t=all.reduce((a,b)=>a+b,0),x=X();
  app.innerHTML=`<section class="sc3 top" id="w3"><div class="tx"><h1>عالم عامر</h1><p>ثالث ابتدائي، الجزء الأول</p></div></section>
  <div class="hud"><div><b>${ar(P.c)}</b><span>قطعة ذهبية</span></div><div><b>${ar(t)}</b><span>نجمة من ١٩٥</span></div><div><b>${ar(all.filter(x=>x).length)}</b><span>مرحلة من ٦٥</span></div></div>
- <main style="padding-bottom:26px"><button class="btn y" data-shop>خزانة الملابس</button><div class="tabs" role="group" aria-label="اختر المادة">${SUBS.map((z,i)=>`<button data-sub="${i}" aria-pressed="${i==P.sub}">${z.n}</button>`).join('')}</div></main>
+ <main style="padding-bottom:26px"><button class="btn y" data-shop>خزانة الملابس</button><div class="tabs" role="group" aria-label="اختر المادة">${SUBS.map((z,i)=>`<button data-sub="${i}" aria-pressed="${i==P.sub}">${z.n}</button>`).join('')}</div>${vpick()}</main>
  ${x.W.map((w,c)=>`<section class="w" style="background:${BG[c]}"><div class="in"><h2>${w}</h2><p>${x.u} ${ar(c+1)}: ${x.WB[c]}</p><div class="lvs">${x.L.map((l,i)=>l.c!=c?'':`<button class="lv ${ST()[i]?'dn':''}" data-les="${i}"><i>${ar(i+1)}</i>${l.t}${ST()[i]!=null?stars(ST()[i]):''}</button>`).join('')}</div></div></section>`).join('')}
  <section class="last"><div class="in"><h2>تحدي ${x.n}</h2><p>اختبار من ٤٠ درجة: ${x.d}. الأسئلة تتغير كل مرة، والتصحيح في النهاية.${P[x.ex]!=null?`<br>أفضل نتيجة: ${ar(P[x.ex])} من ٤٠`:''}</p>${x.opt.map(o=>`<button class="btn y" data-exam="${o[0]}">${o[1]}</button>`).join('')}</div></section>
  <footer><button class="btn alt" data-size style="margin-bottom:16px">تكبير الخط أو تصغيره</button>الشرح مبني على كتابي الرياضيات ولغتي طبعة ١٤٤٨. التقدم محفوظ على هذا الجهاز فقط.</footer>`;
@@ -154,12 +158,14 @@ function paint(top=true){if(top)hush();V[S.v]();if(!top)return;scrollTo(0,0);con
 const route=()=>{hush();const m=/^#(level|arabic)-(\d+)$/.exec(location.hash),b=m&&m[1]=='arabic'?1:0;if(m&&SUBS[b].L[m[2]-1]){P.sub=b;save();S={v:'l',id:m[2]-1,k:0,e:exm(m[2]-1)}}else S={v:location.hash=='#closet'?'shop':'home'};V[S.v]();scrollTo(0,0)};
 addEventListener('popstate',route);
 let busy=false;
-app.addEventListener('click',e=>{const t=e.target.closest('button,a.say');if(!t)return;const d=t.dataset,q=S.qs?.[S.i],a=S.ex?S.A?.[S.i]:S.a;
+app.addEventListener('change',e=>{if(e.target.id=='vo'){P.vo=e.target.value;save();talk('أهلًا يا عامر، هذا صوتي.')}});
+if(TTS)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(S.v=='home'&&!$('#vo')){const h=vpick();h&&$('.tabs')?.insertAdjacentHTML('afterend',h)}})}catch(e){}
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,q=S.qs?.[S.i],a=S.ex?S.A?.[S.i]:S.a;
  if('size'in d){P.big=document.documentElement.classList.toggle('big');save()}
  else if('mute'in d){P.mute=!P.mute;if(P.mute)hush();save();t.textContent=P.mute?'صامت':'صوت'}
- else if('say'in d)talk(t,q.say||$('.q').innerText);
- else if('sayi'in d)talk(t,$('#idea').innerText);
- else if('sayp'in d)talk(t,$('#psg').innerText);
+ else if('say'in d)talk(q.say||$('.q').innerText);
+ else if('sayi'in d)talk($('#idea').innerText);
+ else if('sayp'in d)talk($('#psg').innerText);
  else if(d.sub){P.sub=+d.sub;save();const y=scrollY;paint(false);scrollTo(0,y)}
  else if('go'in d){S={v:'home'};paint()}
  else if('shop'in d){S={v:'shop'};paint()}

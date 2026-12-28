@@ -46,7 +46,7 @@ main{max-width:800px;margin:auto;padding:18px 16px 60px}
 .rl{background:var(--card);border-radius:16px;padding:6px 18px;font-size:1.12rem;line-height:1.85}.rl p{padding:9px 0;border-bottom:3px dotted var(--edge)}.rl p:last-child{border:0}
 .wn{background:var(--nob);border-radius:16px;padding:14px 18px;margin-top:22px}
 .q{font-weight:800;font-size:1.36rem;line-height:1.7;margin:14px 0 18px}
-.say{display:inline-flex;align-items:center;gap:8px;min-height:50px;border:0;border-radius:12px;background:var(--card);padding:2px 16px;font-size:.95rem;font-weight:800}.say svg{width:26px;height:26px}
+.say{display:inline-flex;align-items:center;gap:8px;min-height:50px;border:0;border-radius:12px;background:var(--card);padding:2px 16px;font-size:.95rem;font-weight:800}.say{color:inherit;text-decoration:none}.say svg{width:26px;height:26px}
 .stp{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:1.12rem;line-height:1.7}.stp>i{flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-style:normal;font-weight:800}.stp>span{flex:1}
 .o{display:flex;gap:12px;align-items:center;width:100%;text-align:start;min-height:70px;padding:10px 14px 15px;margin-bottom:13px;background:var(--card);border:0;border-radius:14px;box-shadow:inset 0 -8px 0 var(--edge);font-weight:800;font-size:1.22rem;line-height:1.5}
 .o>i{flex:none;font-style:normal;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;background:#3b3391;color:#fff}
@@ -91,13 +91,13 @@ const W3=window.World,dress=()=>W3?.dress({shirt:SH[P.sh][1],pants:0x33406b,pack
 let AC;const beep=(...n)=>{if(P.mute)return;try{AC??=new(window.AudioContext||window.webkitAudioContext)();AC.resume?.();n.forEach(([f,t,d=.12,y='triangle'])=>{const o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+t;o.type=y;o.frequency.value=f;v.gain.setValueAtTime(.14,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(AC.destination);o.start(s);o.stop(s+d)})}catch(e){}};
 const TTS='speechSynthesis'in window;
 const hush=()=>{try{TTS&&speechSynthesis.cancel()}catch(e){}};
-const talk=t=>{hush();try{const u=new SpeechSynthesisUtterance(t.replace(/؟(?=\s*[=،×+−])|؟\s*؟/g,' كم ').replace(/…/g,' فراغ ').replace(/×/g,' ضرب ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/=/g,' يساوي '));u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const talk=(t,x)=>{t.href='https://translate.google.com/?sl=ar&tl=en&op=translate&text='+encodeURIComponent(x.replace(/؟(?=\s*[=،×+−])|؟\s*؟/g,' كم ').replace(/…/g,' فراغ ').replace(/×/g,' ضرب ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/=/g,' يساوي ').replace(/\s+/g,' ').trim())};
 const star=on=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 7.6 4.2 11.5 4.6 8.6 7.2 9.4 11 6 9.1 2.6 11 3.4 7.2.5 4.6 4.4 4.2z" fill="${on?'#ffc21a':'#8f95b8'}" stroke="#17123d" stroke-width=".9" stroke-linejoin="round"/></svg>`;
 const stars=n=>`<span class="st" role="img" aria-label="${ar(n)} من ٣ نجوم">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
 const steps=a=>a.map((s,i)=>`<div class="stp"><i>${ar(i+1)}</i><span>${s}</span></div>`).join('');
 const hd=t=>`<div class="bar"><div><button data-go>العوالم</button><strong>${t}</strong><button data-size aria-label="تكبير الخط">تكبير</button><button data-mute>${P.mute?'صامت':'صوت'}</button></div></div>`;
-const sayB=TTS?`<button class="say" data-say><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>اقرأ لي</button>`:'';
-const psg=(k,o)=>`<details class="ps" ${o?'open':''}><summary>${o==1?'النص':'ارجع للنص'}</summary>${TTS?`<button class="say" data-sayp style="background:var(--soft)">اسمع النص</button>`:''}<p id="psg">${PSG[k]}</p></details>`;
+const sayB=`<a class="say" href="https://translate.google.com/?sl=ar&tl=en&op=translate" target="_blank" rel="noopener" data-say><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>اقرأ لي</a>`;
+const psg=(k,o)=>`<details class="ps" ${o?'open':''}><summary>${o==1?'النص':'ارجع للنص'}</summary><a class="say" href="https://translate.google.com/?sl=ar&tl=en&op=translate" target="_blank" rel="noopener" data-sayp style="background:var(--soft)">اسمع النص</a><p id="psg">${PSG[k]}</p></details>`;
 const sc=p=>p>=1?3:p>=.75?2:p>=.5?1:0;
 P.sub??=0;P.sa??={};
 const SUBS=[{n:'الرياضيات',L,W,WB,s:'s',ex:'ex',h:'level',u:'الفصل',opt:[[5,'الكتاب كامل'],[3,'الفصول ١ إلى ٣']],d:'٢٠ اختيارًا من متعدد، و١٠ صح وخطأ، و٥ مسائل تكتب جوابها',b:'كتاب الرياضيات'},{n:'لغتي',L:A,W:AW,WB:AWB,s:'sa',ex:'exa',h:'arabic',u:'الوحدة',opt:[[4,'الكتاب كامل'],[2,'الوحدتان ١ و٢']],d:'نص جديد عليه ٥ أسئلة، و٢٠ اختيارًا من متعدد، و١٠ صح وخطأ',b:'كتاب لغتي'}];
@@ -114,7 +114,7 @@ function home(){const all=[...Object.values(P.s),...Object.values(P.sa)],t=all.r
 function shop(){app.innerHTML=hd('خزانة الملابس')+`<section class="sc3" id="w3" style="height:300px"></section><div class="hud" style="grid-template-columns:1fr"><div><b>${ar(P.c)}</b><span>قطعة ذهبية</span></div></div><main><h2 class="sec" style="margin-top:0">لون القميص</h2><div class="shop">${SH.map((x,i)=>item('s',i,x[0],'#'+x[1].toString(16).padStart(6,'0'),x[2],P.sh==i)).join('')}</div><h2 class="sec">القبعات</h2><div class="shop">${HT.map((x,i)=>item('h',i,x[0],x[3],x[2],P.ht==i)).join('')}</div><p>تكسب ٥ قطع من كل قفزة صحيحة من أول محاولة.</p></main>`;W3?.mount($('#w3'),{w:3,n:1,mode:'shop'})}
 const item=(k,i,n,c,pr,on)=>{const own=P.own.includes(k+i);return`<button class="it ${on?'on':''}" data-buy="${k}${i}" ${!own&&P.c<pr?'disabled style="opacity:.55"':''}><i style="background:${c}"></i>${n}<small>${on?'تلبسه الآن':own?'البس':ar(pr)+' قطعة'}</small></button>`};
 function lesson(){const l=LS()[S.id],e=S.e;app.innerHTML=hd(`مرحلة ${ar(S.id+1)}`)+`<main><h1 style="font-size:1.9rem">${l.t}</h1><p style="margin-bottom:14px">كتاب الطالب ص ${l.p}</p>
- <div class="idea" id="idea">${l.i}</div>${TTS?sayB.replace('data-say','data-sayi'):''}
+ <div class="idea" id="idea">${l.i}</div>${sayB.replace('data-say','data-sayi')}
  ${l.ps?psg(l.ps,1):''}
  <h2 class="sec">القاعدة</h2><div class="rl">${l.r.map(r=>`<p>${md(r)}</p>`).join('')}</div><div class="wn"><b>انتبه:</b> ${l.x}</div>
  <h2 class="sec" id="exh">نحل مثالًا معًا</h2><div class="q">${e.q}</div>${steps(e.s.slice(0,S.k))}
@@ -154,12 +154,12 @@ function paint(top=true){if(top)hush();V[S.v]();if(!top)return;scrollTo(0,0);con
 const route=()=>{hush();const m=/^#(level|arabic)-(\d+)$/.exec(location.hash),b=m&&m[1]=='arabic'?1:0;if(m&&SUBS[b].L[m[2]-1]){P.sub=b;save();S={v:'l',id:m[2]-1,k:0,e:exm(m[2]-1)}}else S={v:location.hash=='#closet'?'shop':'home'};V[S.v]();scrollTo(0,0)};
 addEventListener('popstate',route);
 let busy=false;
-app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,q=S.qs?.[S.i],a=S.ex?S.A?.[S.i]:S.a;
+app.addEventListener('click',e=>{const t=e.target.closest('button,a.say');if(!t)return;const d=t.dataset,q=S.qs?.[S.i],a=S.ex?S.A?.[S.i]:S.a;
  if('size'in d){P.big=document.documentElement.classList.toggle('big');save()}
  else if('mute'in d){P.mute=!P.mute;if(P.mute)hush();save();t.textContent=P.mute?'صامت':'صوت'}
- else if('say'in d)talk(q.say||$('.q').innerText);
- else if('sayi'in d)talk($('#idea').innerText);
- else if('sayp'in d)talk($('#psg').innerText);
+ else if('say'in d)talk(t,q.say||$('.q').innerText);
+ else if('sayi'in d)talk(t,$('#idea').innerText);
+ else if('sayp'in d)talk(t,$('#psg').innerText);
  else if(d.sub){P.sub=+d.sub;save();const y=scrollY;paint(false);scrollTo(0,y)}
  else if('go'in d){S={v:'home'};paint()}
  else if('shop'in d){S={v:'shop'};paint()}

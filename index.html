@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>عالم عامر</title>
-<meta name="claude:search" content="لعبة قفز ثلاثية الأبعاد بمكعبات ملونة لمراجعة رياضيات ثالث ابتدائي، الجزء الأول. فيها خمسة عوالم و٣٥ مرحلة: شرح مبسط، ومثال محلول خطوة خطوة، وأسئلة تتغير أرقامها، وكل إجابة صحيحة قفزة إلى منصة جديدة. فيها قطع ذهبية وخزانة ملابس للشخصية وتحدٍ أخير من ٤٠ درجة.">
+<meta name="claude:search" content="لعبة قفز ثلاثية الأبعاد بمكعبات ملونة لمراجعة الرياضيات ولغتي للصف الثالث الابتدائي، الجزء الأول. فيها ٣٥ مرحلة رياضيات و٣٠ مرحلة لغتي: شرح مبسط، ومثال محلول خطوة خطوة، وأسئلة تتغير أرقامها، وكل إجابة صحيحة قفزة إلى منصة جديدة. فيها قطع ذهبية وخزانة ملابس للشخصية وتحدٍ أخير من ٤٠ درجة.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap">
 <style>
@@ -68,12 +68,16 @@ main{max-width:800px;margin:auto;padding:18px 16px 60px}
 .sco{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;text-align:center;font-size:.92rem}.sco div{background:var(--card);border-radius:12px;padding:10px 4px}.sco b{display:block;font-size:1.15rem;color:var(--ink)}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:26px}
 .it{border:0;border-radius:14px;background:var(--card);box-shadow:inset 0 -8px 0 var(--edge);padding:14px 8px 18px;min-height:128px;font-weight:800;line-height:1.4}.it i{display:block;width:52px;height:38px;border-radius:8px;margin:0 auto 6px}.it small{display:block}.it.on{box-shadow:inset 0 -8px 0 #12b954;background:var(--okb)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.tabs button{min-height:74px;border:0;border-radius:14px;background:var(--card);box-shadow:inset 0 -9px 0 var(--edge);font-weight:800;font-size:1.35rem;padding-bottom:9px}.tabs [aria-pressed=true]{background:#ff2fa0;color:#2b0018;box-shadow:inset 0 -9px 0 #b80f6c}
+.wd{display:block;width:max-content;max-width:100%;margin:8px auto 4px;padding:4px 26px;border-radius:14px;background:var(--soft);font-size:1.5em;line-height:1.7}
+.ps{background:var(--card);border-radius:16px;margin:14px 0;padding:4px 16px}.ps summary{min-height:52px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;cursor:pointer}.ps summary::before{content:'';border:9px solid transparent;border-right-color:var(--hot);transition:.2s}.ps[open] summary::before{transform:rotate(-90deg)}.ps p{font-size:1.15rem;line-height:2.1;padding-bottom:14px}
 footer{max-width:800px;margin:auto;padding:26px 16px 44px;text-align:center;font-size:.85rem}
 </style>
 <div id="app"><section class="sc3 top"><div class="tx"><h1>عالم عامر</h1></div></section></div>
 <script src="three.min.js"></script>
 <script src="world.js"></script>
 <script src="data.js"></script>
+<script src="arabic.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),md=t=>t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -87,62 +91,67 @@ const W3=window.World,dress=()=>W3?.dress({shirt:SH[P.sh][1],pants:0x33406b,pack
 let AC;const beep=(...n)=>{if(P.mute)return;try{AC??=new(window.AudioContext||window.webkitAudioContext)();AC.resume?.();n.forEach(([f,t,d=.12,y='triangle'])=>{const o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+t;o.type=y;o.frequency.value=f;v.gain.setValueAtTime(.14,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(AC.destination);o.start(s);o.stop(s+d)})}catch(e){}};
 const TTS='speechSynthesis'in window;
 const hush=()=>{try{TTS&&speechSynthesis.cancel()}catch(e){}};
-const talk=t=>{hush();try{const u=new SpeechSynthesisUtterance(t.replace(/؟(?=\s*[=،×+−])|؟\s*؟/g,' كم ').replace(/×/g,' ضرب ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/=/g,' يساوي '));u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const talk=t=>{hush();try{const u=new SpeechSynthesisUtterance(t.replace(/؟(?=\s*[=،×+−])|؟\s*؟/g,' كم ').replace(/…/g,' فراغ ').replace(/×/g,' ضرب ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/=/g,' يساوي '));u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
 const star=on=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 7.6 4.2 11.5 4.6 8.6 7.2 9.4 11 6 9.1 2.6 11 3.4 7.2.5 4.6 4.4 4.2z" fill="${on?'#ffc21a':'#8f95b8'}" stroke="#17123d" stroke-width=".9" stroke-linejoin="round"/></svg>`;
 const stars=n=>`<span class="st" role="img" aria-label="${ar(n)} من ٣ نجوم">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
 const steps=a=>a.map((s,i)=>`<div class="stp"><i>${ar(i+1)}</i><span>${s}</span></div>`).join('');
 const hd=t=>`<div class="bar"><div><button data-go>العوالم</button><strong>${t}</strong><button data-size aria-label="تكبير الخط">تكبير</button><button data-mute>${P.mute?'صامت':'صوت'}</button></div></div>`;
 const sayB=TTS?`<button class="say" data-say><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>اقرأ لي</button>`:'';
+const psg=(k,o)=>`<details class="ps" ${o?'open':''}><summary>${o==1?'النص':'ارجع للنص'}</summary>${TTS?`<button class="say" data-sayp style="background:var(--soft)">اسمع النص</button>`:''}<p id="psg">${PSG[k]}</p></details>`;
 const sc=p=>p>=1?3:p>=.75?2:p>=.5?1:0;
+P.sub??=0;P.sa??={};
+const SUBS=[{n:'الرياضيات',L,W,WB,s:'s',ex:'ex',h:'level',u:'الفصل',opt:[[5,'الكتاب كامل'],[3,'الفصول ١ إلى ٣']],d:'٢٠ اختيارًا من متعدد، و١٠ صح وخطأ، و٥ مسائل تكتب جوابها',b:'كتاب الرياضيات'},{n:'لغتي',L:A,W:AW,WB:AWB,s:'sa',ex:'exa',h:'arabic',u:'الوحدة',opt:[[4,'الكتاب كامل'],[2,'الوحدتان ١ و٢']],d:'نص جديد عليه ٥ أسئلة، و٢٠ اختيارًا من متعدد، و١٠ صح وخطأ',b:'كتاب لغتي'}];
+const X=()=>SUBS[P.sub],LS=()=>X().L,ST=()=>P[X().s];
 let S={v:'home'};
-function home(){const t=Object.values(P.s).reduce((a,b)=>a+b,0);
- app.innerHTML=`<section class="sc3 top" id="w3"><div class="tx"><h1>عالم عامر</h1><p>رياضيات ثالث ابتدائي، الجزء الأول</p></div></section>
- <div class="hud"><div><b>${ar(P.c)}</b><span>قطعة ذهبية</span></div><div><b>${ar(t)}</b><span>نجمة من ١٠٥</span></div><div><b>${ar(Object.values(P.s).filter(x=>x).length)}</b><span>مرحلة من ٣٥</span></div></div>
- <main style="padding-bottom:26px"><button class="btn y" data-shop>خزانة الملابس</button></main>
- ${W.map((w,c)=>`<section class="w" style="background:${BG[c]}"><div class="in"><h2>${w}</h2><p>الفصل ${ar(c+1)}: ${WB[c]}</p><div class="lvs">${L.map((l,i)=>l.c!=c?'':`<button class="lv ${P.s[i]?'dn':''}" data-les="${i}"><i>${ar(i+1)}</i>${l.t}${P.s[i]!=null?stars(P.s[i]):''}</button>`).join('')}</div></div></section>`).join('')}
- <section class="last"><div class="in"><h2>التحدي الأخير</h2><p>اختبار من ٤٠ درجة: ٢٠ اختيارًا من متعدد، و١٠ صح وخطأ، و٥ مسائل تكتب جوابها. الأسئلة تتغير كل مرة، والتصحيح في النهاية.${P.ex!=null?`<br>أفضل نتيجة: ${ar(P.ex)} من ٤٠`:''}</p><button class="btn y" data-exam="5">الكتاب كامل</button><button class="btn y" data-exam="3">الفصول ١ إلى ٣</button></div></section>
- <footer><button class="btn alt" data-size style="margin-bottom:16px">تكبير الخط أو تصغيره</button>الشرح مبني على كتاب الرياضيات طبعة ١٤٤٨. التقدم محفوظ على هذا الجهاز فقط.</footer>`;
+function home(){const all=[...Object.values(P.s),...Object.values(P.sa)],t=all.reduce((a,b)=>a+b,0),x=X();
+ app.innerHTML=`<section class="sc3 top" id="w3"><div class="tx"><h1>عالم عامر</h1><p>ثالث ابتدائي، الجزء الأول</p></div></section>
+ <div class="hud"><div><b>${ar(P.c)}</b><span>قطعة ذهبية</span></div><div><b>${ar(t)}</b><span>نجمة من ١٩٥</span></div><div><b>${ar(all.filter(x=>x).length)}</b><span>مرحلة من ٦٥</span></div></div>
+ <main style="padding-bottom:26px"><button class="btn y" data-shop>خزانة الملابس</button><div class="tabs" role="group" aria-label="اختر المادة">${SUBS.map((z,i)=>`<button data-sub="${i}" aria-pressed="${i==P.sub}">${z.n}</button>`).join('')}</div></main>
+ ${x.W.map((w,c)=>`<section class="w" style="background:${BG[c]}"><div class="in"><h2>${w}</h2><p>${x.u} ${ar(c+1)}: ${x.WB[c]}</p><div class="lvs">${x.L.map((l,i)=>l.c!=c?'':`<button class="lv ${ST()[i]?'dn':''}" data-les="${i}"><i>${ar(i+1)}</i>${l.t}${ST()[i]!=null?stars(ST()[i]):''}</button>`).join('')}</div></div></section>`).join('')}
+ <section class="last"><div class="in"><h2>تحدي ${x.n}</h2><p>اختبار من ٤٠ درجة: ${x.d}. الأسئلة تتغير كل مرة، والتصحيح في النهاية.${P[x.ex]!=null?`<br>أفضل نتيجة: ${ar(P[x.ex])} من ٤٠`:''}</p>${x.opt.map(o=>`<button class="btn y" data-exam="${o[0]}">${o[1]}</button>`).join('')}</div></section>
+ <footer><button class="btn alt" data-size style="margin-bottom:16px">تكبير الخط أو تصغيره</button>الشرح مبني على كتابي الرياضيات ولغتي طبعة ١٤٤٨. التقدم محفوظ على هذا الجهاز فقط.</footer>`;
  W3?.mount($('#w3'),{w:0,n:1,mode:'idle',lift:.75,key:'h'})}
 function shop(){app.innerHTML=hd('خزانة الملابس')+`<section class="sc3" id="w3" style="height:300px"></section><div class="hud" style="grid-template-columns:1fr"><div><b>${ar(P.c)}</b><span>قطعة ذهبية</span></div></div><main><h2 class="sec" style="margin-top:0">لون القميص</h2><div class="shop">${SH.map((x,i)=>item('s',i,x[0],'#'+x[1].toString(16).padStart(6,'0'),x[2],P.sh==i)).join('')}</div><h2 class="sec">القبعات</h2><div class="shop">${HT.map((x,i)=>item('h',i,x[0],x[3],x[2],P.ht==i)).join('')}</div><p>تكسب ٥ قطع من كل قفزة صحيحة من أول محاولة.</p></main>`;W3?.mount($('#w3'),{w:3,n:1,mode:'shop'})}
 const item=(k,i,n,c,pr,on)=>{const own=P.own.includes(k+i);return`<button class="it ${on?'on':''}" data-buy="${k}${i}" ${!own&&P.c<pr?'disabled style="opacity:.55"':''}><i style="background:${c}"></i>${n}<small>${on?'تلبسه الآن':own?'البس':ar(pr)+' قطعة'}</small></button>`};
-function lesson(){const l=L[S.id],e=S.e;app.innerHTML=hd(`مرحلة ${ar(S.id+1)}`)+`<main><h1 style="font-size:1.9rem">${l.t}</h1><p style="margin-bottom:14px">كتاب الطالب ص ${l.p}</p>
+function lesson(){const l=LS()[S.id],e=S.e;app.innerHTML=hd(`مرحلة ${ar(S.id+1)}`)+`<main><h1 style="font-size:1.9rem">${l.t}</h1><p style="margin-bottom:14px">كتاب الطالب ص ${l.p}</p>
  <div class="idea" id="idea">${l.i}</div>${TTS?sayB.replace('data-say','data-sayi'):''}
+ ${l.ps?psg(l.ps,1):''}
  <h2 class="sec">القاعدة</h2><div class="rl">${l.r.map(r=>`<p>${md(r)}</p>`).join('')}</div><div class="wn"><b>انتبه:</b> ${l.x}</div>
  <h2 class="sec" id="exh">نحل مثالًا معًا</h2><div class="q">${e.q}</div>${steps(e.s.slice(0,S.k))}
  ${S.k<e.s.length?`<button class="btn alt" data-step>${S.k?'الخطوة التالية':'ابدأ الحل'}</button>`:`<div class="fb"><h3 style="margin:0">الجواب: ${e.a}</h3></div><button class="btn alt" data-more>مثال ثانٍ</button>`}
  <p style="height:22px"></p><button class="btn" data-quiz="${S.id}">ابدأ القفز</button></main>`}
-const exm=id=>{let q,t=0;do q=pick(L[id].g)();while((q.tf||q.s.length<2)&&++t<60);return q};
+const exm=id=>{let q,t=0;do q=pick(LS()[id].g)();while((q.tf||q.s.length<2)&&++t<60);return q};
 const openL=id=>{S={v:'l',id,k:0,e:exm(id)};paint()};
 const FIX=/الإشارة المناسبة|معقول؟|نحتاج إعادة/;
 const prep=(q,ty)=>ty&&q.n!=null?{...q,ty:1}:{...q,o:q.tf?['صح','خطأ']:FIX.test(q.q)&&q.w.length<3?(/الإشارة/.test(q.q)?['&lt;','&gt;','=']:mix([q.a,...q.w])):mix([q.a,...q.w])};
-const make=(id,j,ty,no)=>{let q,t=0;do q=L[id].g[j]();while(no?.[q.q]&&++t<40);if(no)no[q.q]=1;return{...prep(q,ty),l:id,j}};
-function quiz(id){const g=mix(L[id].g.map((_,j)=>j)),no={},qs=[];for(let i=0;i<8;i++)qs.push(make(id,g[i%g.length],i%3==2,no));S={v:'q',id,qs,i:0,at:0,f:[],t:0,a:{},got:0};paint()}
-function exam(ch){const pool=L.map((_,i)=>i).filter(i=>L[i].c<ch),no={},qs=[];let od=[];const add=(n,ok,ty)=>{let k=0,t=0;while(k<n&&t++<900){if(!od.length)od=mix(pool);const id=od.pop(),j=rnd(0,L[id].g.length-1),q=L[id].g[j]();if(no[q.q]||!ok(q))continue;no[q.q]=1;qs.push({...prep(q,ty),l:id,j,x:ty?2:1});k++}};
- add(20,q=>!q.tf&&(q.w.length==3||/الإشارة/.test(q.q)));od=[];add(10,q=>q.tf);od=[];add(5,q=>q.n!=null&&q.s.length>1,true);S={v:'q',ex:ch,qs,i:0,at:0,A:[],a:{}};paint()}
+const make=(id,j,ty,no)=>{let q,t=0;do q=LS()[id].g[j]();while(no?.[q.q]&&++t<40);if(no)no[q.q]=1;return{...prep(q,ty),l:id,j}};
+function quiz(id){const g=mix(LS()[id].g.map((_,j)=>j)),no={},qs=[];for(let i=0;i<8;i++)qs.push(make(id,g[i%g.length],i%3==2,no));S={v:'q',id,qs,i:0,at:0,f:[],t:0,a:{},got:0};paint()}
+function exam(ch){const L=LS(),ab=P.sub==1,pool=L.map((_,i)=>i).filter(i=>L[i].c<ch&&!L[i].ps&&!(ab&&i==29)),no={},qs=[];let od=[];const add=(n,ok,ty)=>{let k=0,t=0;while(k<n&&t++<900){if(!od.length)od=mix(pool);const id=od.pop(),j=rnd(0,L[id].g.length-1),q=L[id].g[j]();if(no[q.q]||!ok(q))continue;no[q.q]=1;qs.push({...prep(q,ty),l:id,j,x:ty?2:1});k++}};
+ let pt;if(ab){const k=pick(['n1','n2','n3','n4']);L[29].g.forEach((f,j)=>{const q=f();if(q.ps==k)qs.push({...prep(q),l:29,j,x:2})});add(20,q=>!q.tf&&!q.ps);od=[];add(10,q=>q.tf&&!q.ps);pt=[['فهم النص',0,5,10],['اختيارات',5,25,20],['صح وخطأ',25,35,10]]}else{add(20,q=>!q.tf&&(q.w.length==3||/الإشارة/.test(q.q)));od=[];add(10,q=>q.tf);od=[];add(5,q=>q.n!=null&&q.s.length>1,true);pt=[['اختيارات',0,20,20],['صح وخطأ',20,30,10],['مسائل',30,35,10]]}S={v:'q',ex:ch,qs,pt,i:0,at:0,A:[],a:{}};paint()}
 const isOk=(q,a)=>q.ty?a.t!=null&&a.t!==''&&+a.t===q.n:a.v!=null&&q.o[a.v]==q.a;
-function question(){const q=S.qs[S.i],a=S.ex?(S.A[S.i]??={}):S.a,dn=a.done&&!S.ex,last=S.i==S.qs.length-1,wd=S.ex?5:L[S.id].c;let b='';
+function question(){const q=S.qs[S.i],a=S.ex?(S.A[S.i]??={}):S.a,dn=a.done&&!S.ex,last=S.i==S.qs.length-1,wl=S.ex?5:LS()[S.id].c;let b='';
  if(q.ty)b=`<div class="scr" aria-live="polite"><span id="sv">${a.t?ar(a.t):'؟'}</span>${q.u?`<small>${q.u}</small>`:''}</div>${dn?'':`<div class="kp">${[7,8,9,4,5,6,1,2,3].map(k=>`<button data-k="${k}">${ar(k)}</button>`).join('')}<button data-k="x" style="font-size:1.1rem">مسح</button><button data-k="0">٠</button>${S.ex?'<span></span>':`<button data-hit style="background:#12b954;color:#04240f;box-shadow:inset 0 -7px 0 #0a8a3c;font-size:1.2rem" ${a.t?'':'disabled'}>اقفز</button>`}</div>`}`;
  else b=q.o.map((o,j)=>`<button class="o ${dn?(o==q.a?'ok':j==a.v?'no':''):j==a.v?'sel':''}" data-o="${j}" aria-pressed="${j==a.v}" ${dn?'disabled':''}>${q.tf?'':`<i>${'أبجد'[j]}</i>`}<span>${o}${dn&&o==q.a?' ✓':dn&&j==a.v?' ✗':''}</span></button>`).join('');
  const br=S.t>=2;
- app.innerHTML=hd(S.ex?`سؤال ${ar(S.i+1)} من ${ar(S.qs.length)}`:L[S.id].t)+`<section class="sc3" id="w3" style="height:${W3?'235px':'70px'}"><div class="pop" id="pop"></div></section>${S.ex?'':`<div class="dots" role="img" aria-label="المنصة ${ar(S.i+1)} من ٨">${S.qs.map((_,i)=>`<i class="${S.f[i]==null?'':S.f[i]?'g':'r'}"></i>`).join('')}</div>`}
- <main style="padding-top:12px">${sayB}<div class="q">${q.q}</div>${b}${dn?`<div class="fb ${a.ok?'':'no'}" role="status"><h3>${a.ok?pick(['قفزة ممتازة!','وصلت!','بطل يا عامر!']):`الجواب الصحيح: ${q.a}`}</h3>${a.ok?'':'<p style="margin-bottom:10px">عادي، نتعلم ونعيدها. شوف الحل:</p>'}${steps(q.s)}</div>`:''}
- <div class="gap">${S.ex?`<button class="btn" data-next>${last?'أنهِ الاختبار':'التالي'}</button>${S.i?'<button class="btn alt" data-prev>السابق</button>':''}`:dn?(a.ok||br?`<button class="btn" data-next>${last?'إلى خط النهاية':a.ok?'المنصة التالية':'اعبر بالجسر'}</button>`:'<button class="btn y" data-again>أعد القفزة بسؤال مشابه</button>'):''}</div></main>`;
- W3?.mount($('#w3'),{w:wd,n:S.qs.length+1,at:S.at,mode:'run'})}
+ app.innerHTML=hd(S.ex?`سؤال ${ar(S.i+1)} من ${ar(S.qs.length)}`:LS()[S.id].t)+`<section class="sc3" id="w3" style="height:${W3?'235px':'70px'}"><div class="pop" id="pop"></div></section>${S.ex?'':`<div class="dots" role="img" aria-label="المنصة ${ar(S.i+1)} من ٨">${S.qs.map((_,i)=>`<i class="${S.f[i]==null?'':S.f[i]?'g':'r'}"></i>`).join('')}</div>`}
+ <main style="padding-top:12px">${q.ps?psg(q.ps,S.ex||S.i==0&&!dn?2:0):''}${sayB}<div class="q">${q.q}</div>${b}${dn?`<div class="fb ${a.ok?'':'no'}" role="status"><h3>${a.ok?pick(['قفزة ممتازة!','وصلت!','بطل يا عامر!']):`الجواب الصحيح: ${q.a}`}</h3>${a.ok?'':'<p style="margin-bottom:10px">عادي، نتعلم ونعيدها. شوف الحل:</p>'}${steps(q.s)}</div>`:''}
+ <div class="gap">${S.ex?`<button class="btn" data-next>${last?'أنهِ الاختبار':'التالي'}</button>${S.i?'<button class="btn alt" data-prev>السابق</button>':''}`:dn?(a.ok||br?`<button class="btn" data-next>${last?'إلى خط النهاية':a.ok?'المنصة التالية':'اعبر بالجسر'}</button>`:'<button class="btn y" data-again>'+(P.sub?'أعد القفزة':'أعد القفزة بسؤال مشابه')+'</button>'):''}</div></main>`;
+ W3?.mount($('#w3'),{w:wl,n:S.qs.length+1,at:S.at,mode:'run'})}
 function strike(){hush();const q=S.qs[S.i],a=S.a;a.done=1;a.ok=isOk(q,a);S.t++;if(S.f[S.i]==null)S.f[S.i]=a.ok;const first=S.t==1&&a.ok;if(first){P.c+=5;S.got+=5;save()}
  paint(false);scrollTo(0,0);const p=$('#pop');p.textContent=a.ok?(first?'+٥ قطع':'أحسنت!'):'أوه! سقطت';requestAnimationFrame(()=>p.classList.add('on'));setTimeout(()=>p.classList.remove('on'),1300);
  a.ok?beep([440,0,.1],[660,.1,.12],[990,.5,.25]):beep([300,0,.15,'square'],[200,.35,.2,'square'],[120,.6,.3,'square']);
  if(a.ok){W3?.jump(S.at+1,true);S.at++}else W3?.jump(S.at+1,false);
  const at=S.i,tt=S.t;setTimeout(()=>{if(S.v=='q'&&S.i==at&&S.t==tt)$('.fb')?.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})},W3&&!calm?1250:0)}
 function result(){let g,n,p,bad=[];if(S.ex){S.qs.forEach((q,i)=>{const a=S.A[i]??={};a.ok=isOk(q,a);if(!a.ok)bad.push([q,a])});g=S.qs.reduce((s,q,i)=>s+(S.A[i].ok?q.x:0),0);n=40}else{g=S.f.filter(Boolean).length;n=S.qs.length}
- p=g/n;const st=sc(p);if(!S.sv){S.sv=1;if(S.ex){P.ex=Math.max(P.ex??0,g);S.got=g;P.c+=g}else P.s[S.id]=Math.max(P.s[S.id]??0,st);save();st?beep([523,0],[659,.13],[784,.26],[1046,.39,.4]):beep([392,0],[330,.18,.3])}
+ p=g/n;const st=sc(p);if(!S.sv){S.sv=1;if(S.ex){P[X().ex]=Math.max(P[X().ex]??0,g);S.got=g;P.c+=g}else ST()[S.id]=Math.max(ST()[S.id]??0,st);save();st?beep([523,0],[659,.13],[784,.26],[1046,.39,.4]):beep([392,0],[330,.18,.3])}
  const part=(a,b)=>S.A.slice(a,b).reduce((s,x,i)=>s+(x.ok?S.qs[a+i].x:0),0);
  app.innerHTML=hd('النتيجة')+`<section class="sc3" id="w3" style="height:${W3?'280px':'20px'}"></section><main><div class="res"><h1>${st==3?'علامة كاملة يا عامر!':st==2?'رائع يا عامر!':st?'وصلت لخط النهاية!':S.ex?'تدرب أكثر وارجع للتحدي':'وصلت! أعدها لتجمع نجومًا'}</h1><div>${stars(st)}</div><div class="n">${ar(g)} من ${ar(n)}</div><p style="margin-bottom:18px">${S.ex?'':'صحيحة من أول محاولة. '}كسبت ${ar(S.got)} قطعة ذهبية.</p></div>
- ${S.ex?`<div class="sco"><div>اختيارات<b>${ar(part(0,20))} من ٢٠</b></div><div>صح وخطأ<b>${ar(part(20,30))} من ١٠</b></div><div>مسائل<b>${ar(part(30,35))} من ١٠</b></div></div><div class="gap"><button class="btn" data-exam="${S.ex}">اختبار جديد</button><button class="btn alt" data-go>العوالم</button></div>`:`<div class="gap">${S.id<34?`<button class="btn" data-les="${S.id+1}">المرحلة التالية: ${L[S.id+1].t}</button>`:''}<button class="btn y" data-quiz="${S.id}">العب مرة ثانية</button><button class="btn alt" data-les="${S.id}">ارجع للشرح</button><button class="btn alt" data-shop>خزانة الملابس</button></div>`}
+ ${S.ex?`<div class="sco">${S.pt.map(z=>`<div>${z[0]}<b>${ar(part(z[1],z[2]))} من ${ar(z[3])}</b></div>`).join('')}</div><div class="gap"><button class="btn" data-exam="${S.ex}">اختبار جديد</button><button class="btn alt" data-go>العوالم</button></div>`:`<div class="gap">${S.id<LS().length-1?`<button class="btn" data-les="${S.id+1}">المرحلة التالية: ${LS()[S.id+1].t}</button>`:''}<button class="btn y" data-quiz="${S.id}">العب مرة ثانية</button><button class="btn alt" data-les="${S.id}">ارجع للشرح</button><button class="btn alt" data-shop>خزانة الملابس</button></div>`}
  ${bad.length?`<h2 class="sec">نتعلم من هذه</h2>`+bad.map(([q,a])=>`<div class="wr"><div class="q">${q.q}</div>${a.v!=null||a.t?`<p>جوابك: ${q.ty?ar(a.t):q.o[a.v]}</p>`:''}<p class="an">الصحيح: ${q.a}</p>${steps(q.s)}</div>`).join(''):''}</main>`;
- W3?.mount($('#w3'),{w:S.ex?5:L[S.id].c,n:1,mode:'idle'})}
+ W3?.mount($('#w3'),{w:S.ex?5:LS()[S.id].c,n:1,mode:'idle'})}
 const V={home,shop,l:lesson,q:question,r:result};
-function paint(top=true){if(top)hush();V[S.v]();if(!top)return;scrollTo(0,0);const h=S.v=='home'?'':S.v=='shop'?'#closet':S.id!=null?'#level-'+(S.id+1):'#challenge';if(location.hash!=h)try{history.pushState(null,'',h||location.pathname+location.search)}catch(e){location.hash=h}}
-const route=()=>{hush();const m=/^#level-(\d+)$/.exec(location.hash);if(m&&L[m[1]-1])S={v:'l',id:m[1]-1,k:0,e:exm(m[1]-1)};else S={v:location.hash=='#closet'?'shop':'home'};V[S.v]();scrollTo(0,0)};
+function paint(top=true){if(top)hush();V[S.v]();if(!top)return;scrollTo(0,0);const h=S.v=='home'?'':S.v=='shop'?'#closet':S.id!=null?'#'+X().h+'-'+(S.id+1):'#challenge';if(location.hash!=h)try{history.pushState(null,'',h||location.pathname+location.search)}catch(e){location.hash=h}}
+const route=()=>{hush();const m=/^#(level|arabic)-(\d+)$/.exec(location.hash),b=m&&m[1]=='arabic'?1:0;if(m&&SUBS[b].L[m[2]-1]){P.sub=b;save();S={v:'l',id:m[2]-1,k:0,e:exm(m[2]-1)}}else S={v:location.hash=='#closet'?'shop':'home'};V[S.v]();scrollTo(0,0)};
 addEventListener('popstate',route);
 let busy=false;
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,q=S.qs?.[S.i],a=S.ex?S.A?.[S.i]:S.a;
@@ -150,6 +159,8 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return
  else if('mute'in d){P.mute=!P.mute;if(P.mute)hush();save();t.textContent=P.mute?'صامت':'صوت'}
  else if('say'in d)talk(q.say||$('.q').innerText);
  else if('sayi'in d)talk($('#idea').innerText);
+ else if('sayp'in d)talk($('#psg').innerText);
+ else if(d.sub){P.sub=+d.sub;save();const y=scrollY;paint(false);scrollTo(0,y)}
  else if('go'in d){S={v:'home'};paint()}
  else if('shop'in d){S={v:'shop'};paint()}
  else if(d.buy){const k=d.buy[0],i=+d.buy.slice(1),pr=(k=='s'?SH:HT)[i][2];if(!P.own.includes(d.buy)){if(P.c<pr)return;P.c-=pr;P.own.push(d.buy);beep([660,0],[880,.1],[1320,.2,.25])}else beep([520,0,.08]);if(k=='s')P.sh=i;else P.ht=i;save();dress();const y=scrollY;paint(false);scrollTo(0,y)}
